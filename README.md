@@ -1,14 +1,13 @@
 # actions-format-json-yml
 
-JSONとYAMLを整形し、差分を修正PRにまとめます。
-[整形スクリプト](scripts/action/format.sh)は`.json`、`.geojson`、`.yaml`、`.yml`を対象に、ルートの`node_modules/`を除いて検索します。
-`yq`で整形結果が安定するまで最大10回処理し、最後に[アクション定義](action.yml)で`npx prettier --write`を実行します。
+`.json`、`.geojson`、`.yaml`、`.yml`を整形し、差分を修正PRにまとめます。ルート直下の`node_modules/`は対象外です。
+[`yq`での整形](scripts/action/format.sh)を結果が安定するまで最大10回繰り返し、最後に[`npx prettier --write`](action.yml)を実行します。
 
 ## 使い方
 
 `yq`と`npm`が使えるランナーで実行します。以下はPrettierを開発依存に含めたリポジトリの例です。
-`FIX_PR_TOKEN`には、対象リポジトリのContentsとPull requestsに書き込めるトークンを設定します。
-ワークフローのYAMLも整形するため、Workflowsの書き込み権限も必要です。
+`FIX_PR_TOKEN`にはContentsとPull requestsの書き込み権限を付与します。
+ワークフローのYAMLを変更する場合はWorkflowsの書き込み権限も必要です。
 
 ```yaml
 on:
@@ -26,7 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - uses: dev-hato/actions-format-json-yml@184ced0d946b992fe9cfff42cbb3eff0482c185d # v0.0.113
         with:
           github-token: ${{ secrets.FIX_PR_TOKEN }}
