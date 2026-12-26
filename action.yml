@@ -13,7 +13,7 @@ runs:
       run: bash "${{ github.action_path }}/scripts/action/format.sh"
     - shell: bash
       if: github.event_name != 'pull_request' || github.event.action != 'closed'
-      run: find . -type f \( -name '*.json' -o -name '*.geojson' -o -name '*.yaml' -o -name '*.yml' \) -not -path './node_modules/*' -exec npx prettier --write {} \;
+      run: find . -type f \( -name '*.json' -o -name '*.geojson' -o -name '*.yaml' -o -name '*.yml' \) -not -path './node_modules/*' -exec npx prettier --write {} +
     - uses: dev-hato/actions-diff-pr-management@b957ca856b3a29dd65b6cd3c932be45ad297f442 # v2.6.0
       with:
         github-token: ${{inputs.github-token}}
